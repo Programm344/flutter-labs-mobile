@@ -1,66 +1,61 @@
-// логика калькулятора
-// сделал через два прохода (сначала ×÷, потом +-)
+const operationSigns = ['+', '−', '×', '÷'];
 
-class CalcError implements Exception {
-  final String message;
-  CalcError(this.message);
+double calculate(List<String> parts) {
+  if (parts.isEmpty || parts.length.isEven) {
+    throw const FormatException('Введите число после операции');
+  }
 
-  @override
-  String toString() => message;
+  double sum = 0;
+  double currentTerm = readNumber(parts.first);
+
+  // В выражении 2 + 3 × 4 число 12 попадёт в сумму целиком.
+  for (int index = 1; index < parts.length; index += 2) {
+    final sign = parts[index];
+    final nextNumber = readNumber(parts[index + 1]);
+    if (sign == '×') {
+      currentTerm *= nextNumber;
+    } else if (sign == '÷') {
+      if (nextNumber == 0) {
+        throw const FormatException('На ноль делить нельзя');
+      }
+      currentTerm /= nextNumber;
+    } else if (sign == '+') {
+      sum += currentTerm;
+      currentTerm = nextNumber;
+    } else if (sign == '−') {
+      sum += currentTerm;
+      currentTerm = -nextNumber;
+    } else {
+      throw const FormatException('Неизвестная операция');
+    }
+  }
+
+  final result = sum + currentTerm;
+  if (!result.isFinite) {
+    throw const FormatException('Слишком большое число');
+  }
+  return result;
 }
 
-String evaluate(List<String> tokens) {
-  if (tokens.isEmpty) return '0';
-
-  var nums = <double>[];
-  var ops = <String>[];
-
-  for (var t in tokens) {
-    var n = double.tryParse(t);
-    if (n != null) {
-      nums.add(n);
-    } else {
-      ops.add(t);
-    }
+double readNumber(String text) {
+  final number = double.tryParse(text);
+  if (number == null || !number.isFinite) {
+    throw const FormatException('Некорректное число');
   }
-
-  if (nums.length != ops.length + 1)
-    throw CalcError('Введите число после знака');
-  if (nums.length == 1) return _fmt(nums[0]);
-
-  // сначала умножение и деление
-  for (var j = 0; j < ops.length; j++) {
-    if (ops[j] == '×') {
-      nums[j] = nums[j] * nums[j + 1];
-      nums.removeAt(j + 1);
-      ops.removeAt(j);
-      j--;
-    } else if (ops[j] == '÷') {
-      if (nums[j + 1] == 0) throw CalcError('На ноль делить нельзя');
-      nums[j] = nums[j] / nums[j + 1];
-      nums.removeAt(j + 1);
-      ops.removeAt(j);
-      j--;
-    }
-  }
-
-  // потом сложение и вычитание
-  var result = nums[0];
-  for (var j = 0; j < ops.length; j++) {
-    if (ops[j] == '+') {
-      result += nums[j + 1];
-    } else {
-      result -= nums[j + 1];
-    }
-  }
-
-  return _fmt(result);
+  return number;
 }
 
-// чтобы не было 5.0 когда 5
-String _fmt(double v) {
-  if (!v.isFinite) throw CalcError('Слишком большое число');
-  if (v == 0) return '0';
-  if (v == v.roundToDouble()) return v.round().toString();
-  return double.parse(v.toStringAsPrecision(12)).toString();
+String formatNumber(double number) {
+  if (number == 0) {
+    return '0';
+  }
+
+  // Показываем 0.3 вместо 0.30000000000000004.
+  final roundedNumber = double.parse(number.toStringAsPrecision(12));
+  final displayedNumber = roundedNumber.isFinite ? roundedNumber : number;
+  final text = displayedNumber.toString();
+  if (text.endsWith('.0')) {
+    return text.substring(0, text.length - 2);
+  }
+  return text;
 }
