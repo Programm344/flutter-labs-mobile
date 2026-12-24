@@ -1,0 +1,15 @@
+name: calculator_lab1
+description: Калькулятор для первой лабораторной работы.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

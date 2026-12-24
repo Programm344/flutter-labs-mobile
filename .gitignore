@@ -1,0 +1,10 @@
+.dart_tool/
+build/
+.idea/
+.vscode/
+*.iml
+*.log
+local.properties
+.env
+*.jks
+*.keystore

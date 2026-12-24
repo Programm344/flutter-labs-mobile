@@ -1,0 +1,35 @@
+{
+  "name": "Калькулятор",
+  "short_name": "Калькулятор",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#E6EDF5",
+  "theme_color": "#365F9F",
+  "description": "Калькулятор для лабораторной работы",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/Icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
