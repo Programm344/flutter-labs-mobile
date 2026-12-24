@@ -1,39 +1,24 @@
-import 'package:flutter/foundation.dart';
+import 'task.dart';
 
-// задачи просто в памяти, чтоб без бд
-class Todo {
-  final String id;
-  String title;
-  bool done;
-  DateTime created;
+class TodoRepository {
+  final List<Task> _tasks = [];
 
-  Todo(this.title)
-    : id = DateTime.now().microsecondsSinceEpoch.toString(),
-      done = false,
-      created = DateTime.now();
-}
+  List<Task> get tasks => List.unmodifiable(_tasks);
 
-class TodoRepository extends ChangeNotifier {
-  final _items = <Todo>[];
-
-  List<Todo> get all => List.unmodifiable(_items);
-
-  void add(String title) {
-    if (title.trim().isEmpty) return;
-    _items.insert(0, Todo(title.trim()));
-    notifyListeners();
+  void add(String title, DateTime? dueDate) {
+    _tasks.add(Task(title, dueDate));
   }
 
-  void toggle(String id) {
-    var t = _items.firstWhere((e) => e.id == id);
-    t.done = !t.done;
-    notifyListeners();
+  void update(Task task, String title, DateTime? dueDate) {
+    task.title = title;
+    task.dueDate = dueDate;
   }
 
-  void remove(String id) {
-    _items.removeWhere((e) => e.id == id);
-    notifyListeners();
+  void toggle(Task task) {
+    task.isDone = !task.isDone;
   }
 
-  int get pendingCount => _items.where((e) => !e.done).length;
+  void delete(Task task) {
+    _tasks.remove(task);
+  }
 }
